@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Tetris Replay Viewer</title>
+    <link rel="stylesheet" href="assets/css/replay_viewer.css" />
+  </head>
+  <body>
+    <main class="app">
+      <section class="stage">
+        <div class="topbar">
+          <input id="fileInput" type="file" accept="application/json,.json" />
+          <div class="controls">
+            <button id="restartBtn" title="Restart">⟲</button>
+            <button id="stepBtn" title="Step">▶|</button>
+            <button id="playBtn" title="Play or pause">▶</button>
+            <label>
+              Speed
+              <input id="speedInput" type="range" min="1" max="20" value="5" />
+              <span id="speedLabel">5 fps</span>
+            </label>
+          </div>
+        </div>
+        <div id="board" class="board" aria-label="Tetris board"></div>
+      </section>
+
+      <aside class="panel">
+        <h1>Tetris Replay</h1>
+        <dl>
+          <dt>Agent</dt><dd id="agent">-</dd>
+          <dt>Seed</dt><dd id="seed">-</dd>
+          <dt>Step</dt><dd id="step">-</dd>
+          <dt>Score</dt><dd id="score">-</dd>
+          <dt>Lines</dt><dd id="lines">-</dd>
+          <dt>Current</dt><dd id="currentPiece">-</dd>
+          <dt>Next</dt><dd id="nextPiece">-</dd>
+          <dt>Action</dt><dd id="action">-</dd>
+        </dl>
+        <section class="decision">
+          <h2>Decision</h2>
+          <div id="reason">-</div>
+          <pre id="breakdown">-</pre>
+        </section>
+      </aside>
+    </main>
+    <script src="assets/js/replay_viewer.js"></script>
+  </body>
+</html>

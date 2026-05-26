@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Tetris Versus Arena</title>
+    <link rel="stylesheet" href="assets/css/versus_arena.css" />
+  </head>
+  <body>
+    <main class="arena">
+      <header class="arena-header">
+        <div>
+          <p class="eyebrow">Tetris HL Lab</p>
+          <h1>Versus Arena</h1>
+        </div>
+        <div class="arena-actions">
+          <span class="help">User: left/right move, up or X rotate, down soft drop, space hard drop</span>
+          <button id="addPanelBtn">Add Window</button>
+          <button id="restartAllBtn">Restart All</button>
+          <button id="playAllBtn" class="primary">Play All</button>
+        </div>
+      </header>
+
+      <section id="panels" class="panels" aria-label="Versus windows"></section>
+    </main>
+
+    <template id="panelTemplate">
+      <article class="panel">
+        <header class="panel-head">
+          <div>
+            <span class="slot-label"></span>
+            <h2 class="panel-title">Empty Slot</h2>
+          </div>
+          <button class="remove-btn" title="Remove window">x</button>
+        </header>
+
+        <div class="mode-row">
+          <button class="mode-btn active" data-mode="replay">Replay</button>
+          <button class="mode-btn" data-mode="user">User</button>
+        </div>
+
+        <label class="file-row">
+          <span>Replay JSON</span>
+          <input class="file-input" type="file" accept="application/json,.json" />
+        </label>
+
+        <div class="stage">
+          <dl class="stats side-panel">
+            <div><dt>Score</dt><dd class="score">0</dd></div>
+            <div><dt>Lines</dt><dd class="lines">0</dd></div>
+          </dl>
+
+          <div class="board-wrap">
+            <div class="drop-badge">SPACE</div>
+            <div class="board"></div>
+          </div>
+
+          <div class="piece-row side-panel">
+            <div><span>Current</span><strong class="piece-preview current-piece"></strong></div>
+            <div><span>Next</span><strong class="piece-preview next-piece"></strong></div>
+          </div>
+        </div>
+
+        <div class="panel-controls">
+          <button class="restart-btn">Reset</button>
+          <button class="step-btn">Step</button>
+          <button class="play-btn primary">Play</button>
+          <label>
+            Pace
+            <input class="pace-input" type="range" min="1" max="12" value="5" />
+          </label>
+        </div>
+      </article>
+    </template>
+
+    <script src="assets/js/versus_arena.js"></script>
+  </body>
+</html>

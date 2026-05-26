@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Tetris Replay Theater</title>
+    <link rel="stylesheet" href="assets/css/replay_theater.css" />
+  </head>
+  <body>
+    <main class="theater">
+      <section class="playfield-zone">
+        <header class="topline">
+          <div>
+            <p class="eyebrow">Replay Theater</p>
+            <h1 id="title">Tetris HL Lab</h1>
+          </div>
+          <label class="file-picker">
+            <span>Load Replay</span>
+            <input id="fileInput" type="file" accept="application/json,.json" />
+          </label>
+        </header>
+
+        <section class="board-wrap" aria-label="Replay board">
+          <div id="board" class="board"></div>
+          <div id="flash" class="line-flash"></div>
+        </section>
+
+        <section class="transport" aria-label="Replay controls">
+          <button id="restartBtn" title="Restart">⟲</button>
+          <button id="backBtn" title="Back one step">‹</button>
+          <button id="playBtn" class="primary" title="Play or pause">▶</button>
+          <button id="nextBtn" title="Forward one step">›</button>
+          <label class="speed">
+            <span>Pace</span>
+            <input id="speedInput" type="range" min="1" max="10" value="4" />
+            <output id="speedLabel">4x</output>
+          </label>
+        </section>
+
+        <input id="timeline" class="timeline" type="range" min="0" max="0" value="0" />
+      </section>
+
+      <aside class="hud">
+        <section class="score-strip">
+          <div>
+            <span>Score</span>
+            <strong id="score">0</strong>
+          </div>
+          <div>
+            <span>Lines</span>
+            <strong id="lines">0</strong>
+          </div>
+          <div>
+            <span>Step</span>
+            <strong id="step">0 / 0</strong>
+          </div>
+        </section>
+
+        <section class="meta-grid">
+          <div><span>Agent</span><strong id="agent">-</strong></div>
+          <div><span>Seed</span><strong id="seed">-</strong></div>
+          <div><span>Current</span><strong id="currentPiece" class="piece-chip">-</strong></div>
+          <div><span>Next</span><strong id="nextPiece" class="piece-chip">-</strong></div>
+          <div><span>Action</span><strong id="action">-</strong></div>
+          <div><span>Done</span><strong id="doneReason">-</strong></div>
+        </section>
+
+        <section class="decision-panel">
+          <h2>Decision</h2>
+          <p id="reason">Load a replay to inspect agent reasoning.</p>
+          <pre id="breakdown">{}</pre>
+        </section>
+      </aside>
+    </main>
+    <script src="assets/js/replay_theater.js"></script>
+  </body>
+</html>
