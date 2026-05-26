@@ -150,6 +150,7 @@ class DQNTrainer:
         lr_schedule: str = "cosine",
         warmup_steps: int = 0,
         min_lr: float = 1e-5,
+        checkpoint_freq: int = 0,
     ):
         epsilon = epsilon_start
         current_step = 0
@@ -212,6 +213,8 @@ class DQNTrainer:
                     if save_dir:
                         self.save_checkpoint(save_dir / 'checkpoints' / 'latest.pt')
                         self.save_metrics(save_dir / 'train_metrics.jsonl')
+                        if checkpoint_freq > 0 and current_step % checkpoint_freq == 0:
+                            self.save_checkpoint(save_dir / 'checkpoints' / f'step_{current_step:06d}.pt')
                     
                     print(f"Step {current_step}, epsilon: {epsilon:.3f}, "
                           f"eval reward: {eval_stats['mean_reward']:.2f}, "
@@ -221,6 +224,8 @@ class DQNTrainer:
         
         if save_dir:
             self.save_checkpoint(save_dir / 'checkpoints' / 'latest.pt')
+            if checkpoint_freq > 0:
+                self.save_checkpoint(save_dir / 'checkpoints' / f'step_{current_step:06d}.pt')
             self.save_metrics(save_dir / 'train_metrics.jsonl')
 
         return self.metrics

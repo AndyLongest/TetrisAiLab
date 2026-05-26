@@ -11,9 +11,46 @@ same reproducible environment:
 The project is an experiment harness with replay visualizers, not a polished
 game UI.
 
+## Setup From Zero
+
+The commands below assume Windows PowerShell and a checkout at
+`E:\Built\TetrisAiLab`.
+
+```powershell
+cd E:\Built\TetrisAiLab
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+pip install --upgrade pip
+pip install pytest numpy
+pip install torch --index-url https://download.pytorch.org/whl/cpu
+```
+
+If PowerShell blocks activation, allow scripts for the current user once, then
+activate again:
+
+```powershell
+Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
+.\.venv\Scripts\Activate.ps1
+```
+
+You should see `(.venv)` at the start of the prompt. Confirm the environment:
+
+```powershell
+python --version
+python -c "import torch, numpy; print('torch', torch.__version__)"
+pytest
+```
+
+Use the same activation command whenever you open a new terminal:
+
+```powershell
+cd E:\Built\TetrisAiLab
+.\.venv\Scripts\Activate.ps1
+```
+
 ## Quick Start
 
-Run from the repository root:
+After activating the virtual environment, run from the repository root:
 
 ```powershell
 python scripts/quick_check.py
@@ -39,6 +76,12 @@ Train a DQN run from the terminal:
 python experiments/train_nn_and_replay.py --run-id nn_dqn_001 --total-steps 50000 --seed 0 --eval-episodes 8 --max-steps 500 --save-replay
 ```
 
+Save trajectory checkpoints during one large NN training run:
+
+```powershell
+python experiments/train_nn_and_replay.py --run-id nn_trajectory_001 --total-steps 100000 --checkpoint-freq 10000 --seed 20 --eval-episodes 1 --max-steps 250
+```
+
 Outputs are written under `artifacts/nn_runs/<run_id>/`:
 
 - `config.json`
@@ -57,6 +100,27 @@ python experiments/run_eval.py --agent nn --checkpoint artifacts/nn_runs/nn_dqn_
 
 The NN baseline is independent from the HL cycle. NN code must not import HL
 memory, HL generated data, or hand-tuned HL weights.
+
+## Build The Evolution Tree
+
+One command can generate a fresh tree manifest with a random root and an NN
+trajectory from intermediate checkpoints:
+
+```powershell
+python experiments/build_evolution_tree.py --clean --seed 20 --max-steps 250 --nn-run-id evolution_nn --nn-total-steps 100000 --nn-checkpoint-freq 10000
+```
+
+Open the tree:
+
+```powershell
+python visualizer/open_evolution_tree.py artifacts/replays/evolution/evolution_tree.json
+```
+
+For coding-model HL branches, open opencode in this repository, switch to the
+model you want, and say `开始训练`. The agent should run one HL cycle, save a
+branch replay with `experiments/add_hl_evolution_node.py`, then rebuild the
+manifest with `experiments/build_evolution_tree.py --skip-nn`. The built-in
+branch ids are `deepseek_hl` and `glm4_7_hl` (`GLM4.7` in the tree).
 
 ## Start HL Learning With An Agent
 

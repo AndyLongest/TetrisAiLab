@@ -34,6 +34,7 @@ visualizer/
   replay_viewer.html   Simple static replay viewer.
   replay_theater.html  Single replay classroom view.
   versus_arena.html    Multi-window replay/user arena.
+  evolution_tree.html  Manifest-driven policy evolution tree.
   assets/css/          Viewer styles.
   assets/js/           Viewer logic.
 ```
@@ -60,6 +61,7 @@ flowchart LR
 - `env.step(action)` is the only mutating environment operation.
 - Replay v2 stores `board_before`, `board_after`, action, pieces, score, lines, done, and optional `decision_info`.
 - Visualizers replay recorded data. They do not call agents or mutate saved replays.
+- Evolution tree manifests organize replay files; they do not define agent behavior.
 
 ## Ownership Boundaries
 

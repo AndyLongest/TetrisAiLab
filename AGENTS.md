@@ -1,5 +1,23 @@
 # Agent Instructions
 
+When the user says `开始训练`, generate an evolution branch node for the current
+coding-model line:
+
+1. Follow the same required reading and boundaries as an HL cycle.
+2. Run one focused HL learning cycle for `agents/heuristic_hl.py`.
+3. Choose the branch id from the current model name when obvious:
+   - DeepSeek models: `deepseek_hl`
+   - GLM 4.7 models: `glm4_7_hl`
+   - Otherwise use a lowercase model slug and report it.
+4. After accepting or rejecting the cycle, record a replay node:
+   ```powershell
+   python experiments/add_hl_evolution_node.py --branch <branch_id> --seed 20 --max-steps 250
+   ```
+5. Rebuild the manifest without deleting existing branch replays:
+   ```powershell
+   python experiments/build_evolution_tree.py --skip-nn
+   ```
+
 When the user says `开始学习`, run a Heuristic Learning cycle for
 `agents/heuristic_hl.py`.
 

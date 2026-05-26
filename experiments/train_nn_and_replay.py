@@ -167,6 +167,7 @@ def main():
     parser.add_argument("--warmup-steps", type=int, default=2000, help="LR warmup steps (0 to disable)")
     parser.add_argument("--min-lr", type=float, default=1e-5, help="Minimum LR after cosine decay")
     parser.add_argument("--buffer-size", type=int, default=10000, help="Replay buffer capacity")
+    parser.add_argument("--checkpoint-freq", type=int, default=0, help="Save numbered checkpoints every N environment steps.")
     parser.add_argument("--eval-only", action="store_true", help="Skip training, evaluate existing checkpoint")
     args = parser.parse_args()
 
@@ -189,6 +190,7 @@ def main():
         "warmup_steps": args.warmup_steps,
         "min_lr": args.min_lr,
         "buffer_size": args.buffer_size,
+        "checkpoint_freq": args.checkpoint_freq,
     }
     if not args.eval_only:
         with open(out_dir / "config.json", "w") as f:
@@ -224,6 +226,7 @@ def main():
             lr_schedule=args.lr_schedule,
             warmup_steps=args.warmup_steps,
             min_lr=args.min_lr,
+            checkpoint_freq=args.checkpoint_freq,
         )
 
         best_path = out_dir / "checkpoints" / "best.pt"
@@ -304,6 +307,8 @@ def main():
         f.write(f"- `eval_trials.jsonl`: Per-episode trial results\n")
         f.write(f"- `checkpoints/best.pt`: Best model checkpoint\n")
         f.write(f"- `checkpoints/latest.pt`: Latest model checkpoint\n")
+        if args.checkpoint_freq:
+            f.write(f"- `checkpoints/step_*.pt`: Trajectory checkpoints\n")
         if args.save_replay:
             f.write(f"- `replays/`: Evaluation replay files\n")
         f.write(f"\n## View Replays\n\n")

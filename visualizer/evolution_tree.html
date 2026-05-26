@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Tetris Evolution Tree</title>
+    <link rel="stylesheet" href="assets/css/evolution_tree.css" />
+  </head>
+  <body>
+    <main class="evolution">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Tetris AI Lab</p>
+          <h1 id="title">Evolution Tree</h1>
+        </div>
+        <section class="controls" aria-label="Evolution controls">
+          <button id="prevNodeBtn" title="Previous node">Prev</button>
+          <button id="restartNodeBtn" title="Restart node">Reset</button>
+          <button id="playBtn" class="primary" title="Play or pause">Pause</button>
+          <button id="nextNodeBtn" title="Next node">Next</button>
+          <label class="auto-toggle">
+            <input id="autoToggle" type="checkbox" checked />
+            <span>Auto</span>
+          </label>
+          <span id="intervalLabel" class="interval">30s</span>
+        </section>
+      </header>
+
+      <section class="content">
+        <section class="tree-panel" aria-label="Policy evolution tree">
+          <div class="tree-meta">
+            <span>Seed <strong id="manifestSeed">-</strong></span>
+            <span>Viewing <strong id="activeNodeLabel">Root</strong></span>
+          </div>
+          <div id="tree" class="tree">
+            <svg id="treeLinks" class="tree-links" aria-hidden="true"></svg>
+            <div id="columnGuide" class="column-guide" aria-hidden="true"></div>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <script src="assets/js/evolution_tree.js"></script>
+  </body>
+</html>

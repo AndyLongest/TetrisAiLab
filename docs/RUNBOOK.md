@@ -23,6 +23,7 @@ Also check browser JavaScript syntax after visualizer changes:
 node --check visualizer/assets/js/replay_theater.js
 node --check visualizer/assets/js/replay_viewer.js
 node --check visualizer/assets/js/versus_arena.js
+node --check visualizer/assets/js/evolution_tree.js
 ```
 
 Run everything lightweight:
@@ -68,6 +69,12 @@ Versus arena:
 
 ```powershell
 python visualizer/open_versus_arena.py
+```
+
+Evolution tree:
+
+```powershell
+python visualizer/open_evolution_tree.py artifacts/replays/evolution/evolution_tree.json
 ```
 
 Terminal replay:
